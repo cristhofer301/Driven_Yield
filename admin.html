@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobricars Pro System - Panel Admin</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-circle"></div>
+      <div class="loader-text">CARGANDO</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="icon-wrap icon-wrench">
+        <img src="imagenes/IMG-20260212-WA0014__1_-removebg-preview.png" alt="Logo Lobricars">
+      </div>
+      <div class="logo-text">
+        <div class="logo-brand">LOBRICARS</div>
+        <div class="logo-sub">PRO SYSTEM</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Inicio</a></li>
+      <li><a href="servicios.html" class="nav-link">Servicios</a></li>
+      <li><a href="agendar.html" class="nav-link">Agendar</a></li>
+      <li><a href="admin.html" class="nav-link active">Admin</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+  </nav>
+
+  <div class="page-header">
+    <h1>PANEL DE <span>ADMINISTRACIÓN</span></h1>
+    <p>Gestión completa de citas y servicios del taller</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-top"><div class="stat-number white" id="total">0</div><div class="stat-icon">📅</div></div>
+      <div class="stat-label">TOTAL CITAS</div>
+      <div class="stat-bar white-bar"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><div class="stat-number yellow" id="pendientes">0</div><div class="stat-icon">🕐</div></div>
+      <div class="stat-label">PENDIENTES</div>
+      <div class="stat-bar yellow-bar"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><div class="stat-number blue" id="confirmadas">0</div><div class="stat-icon">✔</div></div>
+      <div class="stat-label">CONFIRMADAS</div>
+      <div class="stat-bar blue-bar"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><div class="stat-number green" id="completadas">0</div><div class="stat-icon">✔✔</div></div>
+      <div class="stat-label">COMPLETADAS</div>
+      <div class="stat-bar green-bar"></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><div class="stat-number red" id="canceladas">0</div><div class="stat-icon">✕</div></div>
+      <div class="stat-label">CANCELADAS</div>
+      <div class="stat-bar red-bar"></div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="table-toolbar">
+    <div class="filter-tags">
+      <button class="filter-tag active" data-filter="todas">Todas</button>
+      <button class="filter-tag" data-filter="pendiente">Pendientes</button>
+      <button class="filter-tag" data-filter="confirmada">Confirmadas</button>
+      <button class="filter-tag" data-filter="completada">Completadas</button>
+      <button class="filter-tag" data-filter="cancelada">Canceladas</button>
+    </div>
+    <div class="toolbar-actions">
+      <input type="text" id="table-search" placeholder="Buscar cliente o servicio...">
+      <button class="btn-red" id="new-cita-btn">+ NUEVA CITA</button>
+      <button class="btn btn-ghost" id="export-csv">⬇ EXPORTAR</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <div class="empty-state" id="empty-state">
+      <i>🗓️</i>
+      <h3>Sin citas</h3>
+      <p>Aún no hay citas registradas en el sistema</p>
+      <button class="btn-red" onclick="document.getElementById('new-cita-btn').click()">+ Crear primera cita</button>
+    </div>
+    <table class="table" id="citas-table" style="display:none;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>CLIENTE</th>
+          <th>SERVICIO</th>
+          <th>FECHA</th>
+          <th>HORA</th>
+          <th>ESTADO</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Modal cita -->
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+
+  <div class="modal" id="modal-cita">
+    <div class="modal-header">
+      <h2 id="modal-cita-title">NUEVA <span>CITA</span></h2>
+      <button class="modal-close" onclick="App.modal.close('modal-cita')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>CLIENTE <span class="required">*</span></label><input type="text" id="input-cliente" placeholder="Nombre del cliente"></div>
+      <div class="form-group"><label>EMAIL</label><input type="email" id="input-email" placeholder="cliente@email.com"></div>
+      <div class="form-group">
+        <label>SERVICIO <span class="required">*</span></label>
+        <select id="input-servicio">
+          <option value="">Seleccionar servicio…</option>
+          <option value="Cambio de Aceite">Cambio de Aceite</option>
+          <option value="Alineación y Balanceo">Alineación y Balanceo</option>
+          <option value="Frenos Completos">Frenos Completos</option>
+          <option value="Diagnóstico Computarizado">Diagnóstico Computarizado</option>
+          <option value="Cambio de Batería">Cambio de Batería</option>
+          <option value="Aire Acondicionado">Aire Acondicionado</option>
+          <option value="Revisión de Motor">Revisión de Motor</option>
+          <option value="Servicio de Transmisión">Servicio de Transmisión</option>
+          <option value="Lavado Profundo">Lavado Profundo</option>
+          <option value="Sistema Eléctrico">Sistema Eléctrico</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>FECHA <span class="required">*</span></label><input type="date" id="input-fecha"></div>
+        <div class="form-group"><label>HORA <span class="required">*</span></label><input type="time" id="input-hora"></div>
+      </div>
+      <div class="form-group">
+        <label>ESTADO</label>
+        <select id="input-estado">
+          <option value="pendiente">Pendiente</option>
+          <option value="confirmada">Confirmada</option>
+          <option value="completada">Completada</option>
+          <option value="cancelada">Cancelada</option>
+        </select>
+      </div>
+      <button class="btn-full btn-red" id="modal-cita-submit">+ AGREGAR CITA</button>
+      <button class="btn-full btn-dark" onclick="App.modal.close('modal-cita')">CANCELAR</button>
+    </div>
+  </div>
+
+  <script>
+    // Verificar autenticación
+    (function() {
+      const user = sessionStorage.getItem('lobricars_user');
+      if (!user) {
+        alert('Por favor inicia sesión como administrador');
+        window.location.href = 'login.html';
+        return;
+      }
+      const userData = JSON.parse(user);
+      if (userData.role !== 'admin') {
+        alert('Acceso no autorizado - Solo administradores');
+        window.location.href = 'index.html';
+      }
+    })();
+  </script>
+  <script src="js/compartido_entre_paginas.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

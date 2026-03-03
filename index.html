@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobricars Pro System - Inicio</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-circle"></div>
+      <div class="loader-text">CARGANDO</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="icon-wrap icon-wrench">
+        <img src="imagenes/IMG-20260212-WA0014__1_-removebg-preview.png" alt="Logo Lobricars">
+      </div>
+      <div class="logo-text">
+        <div class="logo-brand">LOBRICARS</div>
+        <div class="logo-sub">PRO SYSTEM</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link active">Inicio</a></li>
+      <li><a href="servicios.html" class="nav-link">Servicios</a></li>
+      <li><a href="agendar.html" class="nav-link">Agendar</a></li>
+      <li><a href="admin.html" class="nav-link">Admin</a></li>
+    </ul>
+
+    <div class="nav-actions"></div>
+    <!-- Hamburger se inyecta por JS -->
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">🔧 TALLER MECÁNICO PROFESIONAL</div>
+      <h1 class="hero-title">
+        <span class="text-white">TU AUTO</span>
+        <span class="text-red">EN LAS</span>
+        <span class="text-outline">MEJORES MANOS</span>
+      </h1>
+      <p class="hero-description">
+        Más de 15 años brindando servicios automotrices de élite.
+        Diagnóstico computarizado, garantía en todos nuestros trabajos.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="window.location.href='agendar.html'">
+          📅 Agendar Cita
+        </button>
+        <button class="btn btn-ghost" onclick="window.location.href='servicios.html'">
+          Ver Servicios →
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Carro de lujo" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="section-header">
+      <h2>¿POR QUÉ ELEGIRNOS?</h2>
+      <p>Calidad, honestidad y resultados garantizados</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon-wrap icon-trophy">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 6h8l1.5 4-5.5 4-5.5-4L8 6z"/>
+            <path d="M6 21l3-7h6l3 7"/><path d="M9 21h6"/>
+            <circle cx="12" cy="3" r="1.5"/>
+          </svg>
+        </div>
+        <h3>15+ Años de Experiencia</h3>
+        <p>Técnicos certificados con amplia trayectoria en marcas nacionales e importadas.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap icon-shield">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 6v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V6L12 2z"/>
+            <path d="M9 12l2 2 4-4" fill="none" stroke="rgba(255,220,220,.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Garantía en Todo</h3>
+        <p>Cada servicio tiene respaldo de garantía. Si algo falla, lo resolvemos.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap icon-bolt">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="13,2 13,9 20,9 11,22 11,15 4,15"/>
+          </svg>
+        </div>
+        <h3>Diagnóstico Rápido</h3>
+        <p>Diagnóstico computarizado de última generación para identificar problemas.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap icon-dollar">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2v2M12 20v2M12 4c-3.3 0-6 1.8-6 4s2.7 4 6 4 6 1.8 6 4-2.7 4-6 4c-3.3 0-6-1.8-6-4"/>
+          </svg>
+        </div>
+        <h3>Precios Transparentes</h3>
+        <p>Sin sorpresas. Te informamos el costo antes de comenzar cualquier trabajo.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap icon-clock">
+          <div class="scan-lines"></div>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.8"/>
+            <path d="M12 7v5l3 3" stroke="#ff6060" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="1" fill="#fff"/>
+          </svg>
+        </div>
+        <h3>Horario Extendido</h3>
+        <p>Lunes a viernes 8am–6pm, sábados 9am–2pm para mayor comodidad.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="icon-wrap icon-headphones">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 18v-6a9 9 0 0118 0v6"/>
+            <path d="M3 18a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5zM21 18a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5z"/>
+          </svg>
+        </div>
+        <h3>Seguimiento Post-Servicio</h3>
+        <p>Te contactamos 48h después para asegurarnos de tu satisfacción.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Preview -->
+  <section class="services-preview">
+    <div class="services-header">
+      <div class="section-header" style="margin-bottom:0;text-align:left;">
+        <h2>NUESTROS SERVICIOS</h2>
+        <p>Soluciones completas para tu vehículo</p>
+      </div>
+      <button class="btn btn-ghost" onclick="window.location.href='servicios.html'">Ver todos →</button>
+    </div>
+
+    <div class="services-scroll">
+      <div class="service-preview-card">
+        <div class="service-preview-image">
+          <img src="https://images.unsplash.com/photo-1612836691696-6a8b5b4e0b70?w=400" alt="Cambio de Aceite" loading="lazy">
+          <span class="service-preview-badge">MANTENIMIENTO</span>
+        </div>
+        <div class="service-preview-content">
+          <h4>Cambio de Aceite</h4>
+          <p>Cambio de aceite y filtro con lubricantes de primera calidad.</p>
+          <div class="service-preview-footer">
+            <span class="service-preview-price">$45</span>
+            <span class="service-preview-time">🕐 30 min</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-preview-card">
+        <div class="service-preview-image">
+          <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=400" alt="Alineación" loading="lazy">
+          <span class="service-preview-badge">SUSPENSIÓN</span>
+        </div>
+        <div class="service-preview-content">
+          <h4>Alineación y Balanceo</h4>
+          <p>Alineación computarizada y balanceo de las 4 ruedas.</p>
+          <div class="service-preview-footer">
+            <span class="service-preview-price">$60</span>
+            <span class="service-preview-time">🕐 1 hora</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-preview-card">
+        <div class="service-preview-image">
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400" alt="Frenos" loading="lazy">
+          <span class="service-preview-badge">FRENOS</span>
+        </div>
+        <div class="service-preview-content">
+          <h4>Frenos Completos</h4>
+          <p>Cambio de pastillas, discos y revisión del sistema.</p>
+          <div class="service-preview-footer">
+            <span class="service-preview-price">$180</span>
+            <span class="service-preview-time">🕐 2 horas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-preview-card">
+        <div class="service-preview-image">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400" alt="Diagnóstico" loading="lazy">
+          <span class="service-preview-badge">DIAGNÓSTICO</span>
+        </div>
+        <div class="service-preview-content">
+          <h4>Diagnóstico Computarizado</h4>
+          <p>Escaneo completo del sistema electrónico.</p>
+          <div class="service-preview-footer">
+            <span class="service-preview-price">$50</span>
+            <span class="service-preview-time">🕐 45 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="section-header">
+      <h2>LO QUE DICEN NUESTROS CLIENTES</h2>
+      <p>La opinión de quienes ya confiaron en nosotros</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">"</div>
+        </div>
+        <p class="testimonial-text">"Excelente servicio, muy profesionales y honestos. Me explicaron todo el proceso."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">CM</div>
+          <div class="author-info"><h4>Carlos Mendez</h4><p>Cliente desde 2019</p></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">"</div>
+        </div>
+        <p class="testimonial-text">"La mejor atención y precios justos de la zona. Repararon los frenos de mi SUV."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MG</div>
+          <div class="author-info"><h4>María González</h4><p>Cliente desde 2020</p></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-header">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">"</div>
+        </div>
+        <p class="testimonial-text">"Rápidos y muy eficientes. El diagnóstico detectó un problema que otros talleres pasaron por alto."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RS</div>
+          <div class="author-info"><h4>Roberto Silva</h4><p>Cliente desde 2021</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="cta-content">
+      <h2>¿LISTO PARA CUIDAR TU VEHÍCULO?</h2>
+      <p>Agenda hoy y recibe revisión gratuita de niveles</p>
+    </div>
+    <div class="cta-buttons">
+      <button class="btn btn-primary" onclick="window.location.href='agendar.html'">📅 Agendar Ahora</button>
+      <button class="btn btn-ghost" onclick="window.location.href='servicios.html'">Ver Precios</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="footer-brand">
+          <div class="icon-wrap icon-wrench" style="width:50px;height:50px;">
+            <img src="imagenes/IMG-20260212-WA0014__1_-removebg-preview.png" alt="Logo" style="width:50px;height:50px;object-fit:contain;">
+          </div>
+          <div class="logo-text">
+            <div class="logo-brand">LOBRICARS</div>
+            <div class="logo-sub">PRO SYSTEM</div>
+          </div>
+        </div>
+        <p class="footer-description">Taller mecánico profesional con más de 15 años de experiencia.</p>
+      </div>
+      <div class="footer-col">
+        <h4>CONTACTO</h4>
+        <p>📍 Av. Principal 123</p>
+        <p>📞 +1 234 567 890</p>
+        <p>✉️ info@lobricars.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>HORARIO</h4>
+        <p>Lun – Vie: 8am – 6pm</p>
+        <p>Sábado: 9am – 2pm</p>
+        <p>Domingo: Cerrado</p>
+      </div>
+      <div class="footer-col">
+        <h4>NAVEGACIÓN</h4>
+        <p><a href="index.html">Inicio</a></p>
+        <p><a href="servicios.html">Servicios</a></p>
+        <p><a href="agendar.html">Agendar</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Lobricars Pro System. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODALES -->
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+
+  <div class="modal" id="modal-login">
+    <div class="modal-header">
+      <h2>INICIAR <span>SESIÓN</span></h2>
+      <button class="modal-close" onclick="App.modal.close('modal-login')">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="tab-admin" onclick="switchLoginTab('admin')">🛡️ Admin</button>
+      <button class="tab" id="tab-cliente" onclick="switchLoginTab('cliente')">👤 Cliente</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>USUARIO</label>
+        <input type="text" id="login-username" value="admin" placeholder="Usuario">
+      </div>
+      <div class="form-group">
+        <label>CONTRASEÑA</label>
+        <input type="password" id="login-password" value="admin123" placeholder="Contraseña">
+      </div>
+      <div class="demo-hint" id="demo-hint">⚠️ Demo admin: <strong>admin</strong> / <strong>admin123</strong></div>
+      <button class="btn-full btn-red" onclick="handleLogin()">→ Ingresar</button>
+      <div class="divider"><span>o</span></div>
+      <button class="btn-full btn-dark" onclick="closeLoginModal();openRegisterModal()">👥 Crear Cuenta Nueva</button>
+      <p class="modal-footer-text">¿No tienes cuenta? <a href="#" onclick="closeLoginModal();openRegisterModal()">Regístrate gratis</a></p>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-register">
+    <div class="modal-header">
+      <h2>CREAR <span>CUENTA</span></h2>
+      <button class="modal-close" onclick="App.modal.close('modal-register')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>NOMBRE COMPLETO <span class="required">*</span></label>
+        <input type="text" id="register-name" placeholder="Juan Pérez">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>EMAIL <span class="required">*</span></label>
+          <input type="email" id="register-email" placeholder="juan@email.com">
+        </div>
+        <div class="form-group">
+          <label>TELÉFONO <span class="required">*</span></label>
+          <input type="tel" id="register-phone" placeholder="+1 555 1234">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>USUARIO <span class="required">*</span></label>
+        <input type="text" id="register-username" placeholder="juanperez">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>CONTRASEÑA <span class="required">*</span></label>
+          <input type="password" id="register-password" placeholder="Mín. 6 caracteres">
+        </div>
+        <div class="form-group">
+          <label>CONFIRMAR <span class="required">*</span></label>
+          <input type="password" id="register-confirm" placeholder="Repetir contraseña">
+        </div>
+      </div>
+      <button class="btn-full btn-red" onclick="handleRegister()">👥 Crear Cuenta</button>
+      <button class="btn-full btn-dark" onclick="App.modal.close('modal-register')">Cancelar</button>
+      <p class="modal-footer-text">¿Ya tienes cuenta? <a href="#" onclick="closeRegisterModal();openLoginModal()">Inicia sesión</a></p>
+    </div>
+  </div>
+
+  <script src="js/compartido_entre_paginas.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

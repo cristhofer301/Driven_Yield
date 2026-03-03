@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobricars Pro System - Acceso</title>
+  <link rel="stylesheet" href="css/global.css">
+  <style>
+    body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg-deep); }
+
+    .login-page-wrap {
+      width: 100%; max-width: 480px;
+      padding: 1.5rem; margin: auto;
+    }
+
+    .login-logo {
+      text-align: center; margin-bottom: 2rem;
+    }
+    .login-logo img {
+      width: 80px; height: 80px; object-fit: contain;
+      margin: 0 auto 0.8rem;
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+    }
+    .login-logo .logo-brand { font-family:'Montserrat',sans-serif; font-size:1.8rem; font-weight:900; letter-spacing:3px; color:white; }
+    .login-logo .logo-sub { font-size:0.7rem; letter-spacing:4px; color:var(--primary); text-transform:uppercase; }
+
+    .login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-red);
+      border-radius: 20px; padding: 2rem;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+    .login-card h2 {
+      font-family:'Montserrat',sans-serif;
+      font-size:1.8rem; font-weight:800; color:white;
+      margin-bottom:1.5rem; text-align:center;
+    }
+    .login-card h2 span { color:var(--primary); }
+
+    /* Back link */
+    .back-link {
+      display: block; text-align:center;
+      margin-top:1.2rem; color:var(--text-muted);
+      font-size:0.85rem;
+    }
+    .back-link a { color:var(--primary); font-weight:600; }
+
+    @media (max-width: 480px) {
+      .login-page-wrap { padding: 1rem; }
+      .login-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-page-wrap">
+    <div class="login-logo">
+      <img src="imagenes/IMG-20260212-WA0014__1_-removebg-preview.png" alt="Logo">
+      <div class="logo-brand">LOBRICARS</div>
+      <div class="logo-sub">PRO SYSTEM</div>
+    </div>
+
+    <div class="login-card">
+      <h2>INICIAR <span>SESIÓN</span></h2>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-admin" onclick="switchLoginTab('admin')">🛡️ Admin</button>
+        <button class="tab" id="tab-cliente" onclick="switchLoginTab('cliente')">👤 Cliente</button>
+      </div>
+
+      <div class="form-group">
+        <label>USUARIO</label>
+        <input type="text" id="login-username" value="admin" placeholder="Usuario">
+      </div>
+      <div class="form-group">
+        <label>CONTRASEÑA</label>
+        <input type="password" id="login-password" value="admin123" placeholder="Contraseña">
+      </div>
+      <div class="demo-hint" id="demo-hint">
+        ⚠️ Demo admin: <strong>admin</strong> / <strong>admin123</strong>
+      </div>
+
+      <button class="btn-full btn-red" onclick="handleLogin()" style="margin-top:0.5rem;">→ Ingresar</button>
+      <div class="divider"><span>o</span></div>
+      <button class="btn-full btn-dark" onclick="showRegister()">👥 Crear Cuenta Nueva</button>
+
+      <p class="modal-footer-text" style="margin-top:1rem;">
+        ¿No tienes cuenta? <a href="#" onclick="showRegister()">Regístrate gratis</a>
+      </p>
+    </div>
+
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </div>
+
+  <!-- Register card (oculto) -->
+  <div class="login-page-wrap" id="register-wrap" style="display:none;">
+    <div class="login-logo">
+      <img src="imagenes/IMG-20260212-WA0014__1_-removebg-preview.png" alt="Logo">
+      <div class="logo-brand">LOBRICARS</div>
+      <div class="logo-sub">PRO SYSTEM</div>
+    </div>
+
+    <div class="login-card">
+      <h2>CREAR <span>CUENTA</span></h2>
+
+      <div class="form-group"><label>NOMBRE COMPLETO <span class="required">*</span></label><input type="text" id="register-name" placeholder="Juan Pérez"></div>
+      <div class="form-row">
+        <div class="form-group"><label>EMAIL <span class="required">*</span></label><input type="email" id="register-email" placeholder="juan@email.com"></div>
+        <div class="form-group"><label>TELÉFONO <span class="required">*</span></label><input type="tel" id="register-phone" placeholder="+1 555 1234"></div>
+      </div>
+      <div class="form-group"><label>USUARIO <span class="required">*</span></label><input type="text" id="register-username" placeholder="juanperez"></div>
+      <div class="form-row">
+        <div class="form-group"><label>CONTRASEÑA <span class="required">*</span></label><input type="password" id="register-password" placeholder="Mín. 6 caracteres"></div>
+        <div class="form-group"><label>CONFIRMAR <span class="required">*</span></label><input type="password" id="register-confirm" placeholder="Repetir contraseña"></div>
+      </div>
+
+      <button class="btn-full btn-red" onclick="doRegister()">👥 Crear Cuenta</button>
+      <button class="btn-full btn-dark" onclick="showLogin()">Cancelar</button>
+
+      <p class="modal-footer-text" style="margin-top:1rem;">
+        ¿Ya tienes cuenta? <a href="#" onclick="showLogin()">Inicia sesión</a>
+      </p>
+    </div>
+
+    <a href="index.html" class="back-link">← Volver al inicio</a>
+  </div>
+
+  <script src="js/compartido_entre_paginas.js"></script>
+  <script>
+    function showRegister() {
+      document.querySelector('.login-page-wrap').style.display = 'none';
+      document.getElementById('register-wrap').style.display = 'block';
+    }
+    function showLogin() {
+      document.querySelector('.login-page-wrap').style.display = 'block';
+      document.getElementById('register-wrap').style.display = 'none';
+    }
+
+    function doRegister() { handleRegister(); }
+
+    // Auto-open on load — just show the page (no modal needed here)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  </script>
+</body>
+</html>

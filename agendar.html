@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobricars Pro System - Agendar Cita</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/agendar.css">
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-circle"></div>
+      <div class="loader-text">CARGANDO</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="icon-wrap icon-wrench">
+        <img src="imagenes/IMG-20260212-WA0014__1_-removebg-preview.png" alt="Logo Lobricars">
+      </div>
+      <div class="logo-text">
+        <div class="logo-brand">LOBRICARS</div>
+        <div class="logo-sub">PRO SYSTEM</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Inicio</a></li>
+      <li><a href="servicios.html" class="nav-link">Servicios</a></li>
+      <li><a href="agendar.html" class="nav-link active">Agendar</a></li>
+      <li><a href="admin.html" class="nav-link">Admin</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+  </nav>
+
+  <div class="page-header">
+    <h1>AGENDAR <span>CITA</span></h1>
+    <p>Completa el formulario y te confirmaremos en menos de 24 horas</p>
+  </div>
+
+  <div class="form-container">
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step active" data-step="1">
+        <div class="step-number">1</div>
+        <span class="step-label">Cliente</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step" data-step="2">
+        <div class="step-number">2</div>
+        <span class="step-label">Vehículo</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step" data-step="3">
+        <div class="step-number">3</div>
+        <span class="step-label">Servicio</span>
+      </div>
+    </div>
+
+    <form id="booking-form" novalidate>
+
+      <!-- Step 1 -->
+      <div class="form-step active" data-step="1">
+        <div class="form-step-content">
+          <div class="step-title"><span>01</span> INFORMACIÓN DEL CLIENTE</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>NOMBRE COMPLETO <span class="required">*</span></label>
+              <input type="text" id="client-name" placeholder="Juan Pérez" required>
+            </div>
+            <div class="form-group">
+              <label>TELÉFONO <span class="required">*</span></label>
+              <input type="tel" id="client-phone" placeholder="+1 234 567 890" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>CORREO ELECTRÓNICO <span class="required">*</span></label>
+            <input type="email" id="client-email" placeholder="juan@email.com" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step" data-step="2">
+        <div class="form-step-content">
+          <div class="step-title"><span>02</span> INFORMACIÓN DEL VEHÍCULO</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>MARCA <span class="required">*</span></label>
+              <input type="text" id="vehicle-brand" placeholder="Toyota" required autocomplete="off">
+            </div>
+            <div class="form-group">
+              <label>MODELO <span class="required">*</span></label>
+              <input type="text" id="vehicle-model" placeholder="Corolla" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>AÑO <span class="required">*</span></label>
+            <input type="number" id="vehicle-year" placeholder="2020" min="1990" max="2026" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step" data-step="3">
+        <div class="form-step-content">
+          <div class="step-title"><span>03</span> SERVICIO Y HORARIO</div>
+          <div class="form-group">
+            <label>SERVICIO REQUERIDO <span class="required">*</span></label>
+            <select id="service-type" required>
+              <option value="">— Seleccionar servicio —</option>
+              <option value="Cambio de Aceite">Cambio de Aceite — $45 / 30 min</option>
+              <option value="Alineación y Balanceo">Alineación y Balanceo — $60 / 1 hora</option>
+              <option value="Frenos Completos">Frenos Completos — $180 / 2 horas</option>
+              <option value="Diagnóstico Computarizado">Diagnóstico Computarizado — $50 / 45 min</option>
+              <option value="Cambio de Batería">Cambio de Batería — $120 / 30 min</option>
+              <option value="Aire Acondicionado">Aire Acondicionado — $90 / 1 hora</option>
+              <option value="Revisión de Motor">Revisión de Motor — $200 / 3 horas</option>
+            </select>
+          </div>
+          <div id="service-preview" class="service-preview" style="display:none;"></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>FECHA <span class="required">*</span></label>
+              <input type="date" id="appointment-date" required>
+            </div>
+            <div class="form-group">
+              <label>HORA <span class="required">*</span></label>
+              <select id="appointment-time" required>
+                <option value="">— Seleccionar hora —</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>NOTAS ADICIONALES</label>
+            <textarea id="additional-notes" placeholder="Describe el problema o cualquier detalle útil..." rows="4"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="button" id="step-prev" disabled>← ANTERIOR</button>
+        <button type="button" id="step-next">SIGUIENTE →</button>
+        <button type="submit" id="form-submit" style="display:none;">📅 CONFIRMAR CITA</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODALES -->
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+
+  <div class="modal" id="modal-login">
+    <div class="modal-header">
+      <h2>INICIAR <span>SESIÓN</span></h2>
+      <button class="modal-close" onclick="App.modal.close('modal-login')">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="tab-admin" onclick="switchLoginTab('admin')">🛡️ Admin</button>
+      <button class="tab" id="tab-cliente" onclick="switchLoginTab('cliente')">👤 Cliente</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>USUARIO</label><input type="text" id="login-username" value="admin" placeholder="Usuario"></div>
+      <div class="form-group"><label>CONTRASEÑA</label><input type="password" id="login-password" value="admin123" placeholder="Contraseña"></div>
+      <div class="demo-hint" id="demo-hint">⚠️ Demo admin: <strong>admin</strong> / <strong>admin123</strong></div>
+      <button class="btn-full btn-red" onclick="handleLogin()">→ Ingresar</button>
+      <div class="divider"><span>o</span></div>
+      <button class="btn-full btn-dark" onclick="closeLoginModal();openRegisterModal()">👥 Crear Cuenta Nueva</button>
+      <p class="modal-footer-text">¿No tienes cuenta? <a href="#" onclick="closeLoginModal();openRegisterModal()">Regístrate gratis</a></p>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-register">
+    <div class="modal-header">
+      <h2>CREAR <span>CUENTA</span></h2>
+      <button class="modal-close" onclick="App.modal.close('modal-register')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>NOMBRE COMPLETO <span class="required">*</span></label><input type="text" id="register-name" placeholder="Juan Pérez"></div>
+      <div class="form-row">
+        <div class="form-group"><label>EMAIL <span class="required">*</span></label><input type="email" id="register-email" placeholder="juan@email.com"></div>
+        <div class="form-group"><label>TELÉFONO <span class="required">*</span></label><input type="tel" id="register-phone" placeholder="+1 555 1234"></div>
+      </div>
+      <div class="form-group"><label>USUARIO <span class="required">*</span></label><input type="text" id="register-username" placeholder="juanperez"></div>
+      <div class="form-row">
+        <div class="form-group"><label>CONTRASEÑA <span class="required">*</span></label><input type="password" id="register-password" placeholder="Mín. 6 caracteres"></div>
+        <div class="form-group"><label>CONFIRMAR <span class="required">*</span></label><input type="password" id="register-confirm" placeholder="Repetir contraseña"></div>
+      </div>
+      <button class="btn-full btn-red" onclick="handleRegister()">👥 Crear Cuenta</button>
+      <button class="btn-full btn-dark" onclick="App.modal.close('modal-register')">Cancelar</button>
+      <p class="modal-footer-text">¿Ya tienes cuenta? <a href="#" onclick="closeRegisterModal();openLoginModal()">Inicia sesión</a></p>
+    </div>
+  </div>
+
+  <script src="js/compartido_entre_paginas.js"></script>
+  <script>
+    // ====== BOOKING FORM LOGIC ======
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initStepWizard();
+      initDatePicker();
+      initAutocomplete();
+      loadUserData();
+
+      // Prefill service preview on change
+      const serviceSelect = document.getElementById('service-type');
+      if (serviceSelect) {
+        serviceSelect.addEventListener('change', updateServicePreview);
+      }
+    });
+
+    function initStepWizard() {
+      document.getElementById('step-prev').addEventListener('click', () => goToStep(currentStep - 1));
+      document.getElementById('step-next').addEventListener('click', () => goToStep(currentStep + 1));
+      document.getElementById('form-submit').addEventListener('click', (e) => { e.preventDefault(); handleSubmit(); });
+      updateStepUI();
+    }
+
+    function goToStep(step) {
+      if (step < 1 || step > totalSteps) return;
+      if (step > currentStep && !validateStep(currentStep)) {
+        shakeStep(currentStep); return;
+      }
+      currentStep = step;
+      updateStepUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStepUI() {
+      document.querySelectorAll('.form-step').forEach((s, i) => {
+        const n = i + 1;
+        s.classList.toggle('active', n === currentStep);
+        s.style.display = n === currentStep ? 'block' : 'none';
+      });
+      document.querySelectorAll('.step').forEach((s, i) => {
+        const n = i + 1;
+        s.classList.toggle('active', n === currentStep);
+        s.classList.toggle('completed', n < currentStep);
+      });
+      document.querySelectorAll('.step-connector').forEach((c, i) => {
+        c.classList.toggle('completed', i + 1 < currentStep);
+      });
+      document.getElementById('step-prev').disabled = currentStep === 1;
+      document.getElementById('step-next').style.display = currentStep === totalSteps ? 'none' : 'inline-flex';
+      document.getElementById('form-submit').style.display = currentStep === totalSteps ? 'inline-flex' : 'none';
+      const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
+    }
+
+    function validateStep(step) {
+      const el = document.querySelector(`.form-step[data-step="${step}"]`);
+      if (!el) return false;
+      let valid = true;
+      el.querySelectorAll('[required]').forEach(f => {
+        if (!f.value.trim()) {
+          markError(f, 'Campo requerido'); valid = false;
+        } else { clearError(f); }
+      });
+      return valid;
+    }
+
+    function markError(field, msg) {
+      field.style.borderColor = '#ef4444';
+      let err = field.parentElement.querySelector('.field-error');
+      if (!err) { err = document.createElement('div'); err.className = 'field-error'; field.parentElement.appendChild(err); }
+      err.textContent = msg;
+    }
+    function clearError(field) {
+      field.style.borderColor = '';
+      const e = field.parentElement.querySelector('.field-error');
+      if (e) e.remove();
+    }
+
+    function shakeStep(step) {
+      const el = document.querySelector(`.form-step[data-step="${step}"]`);
+      if (el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 500); }
+    }
+
+    function initDatePicker() {
+      const dateInput = document.getElementById('appointment-date');
+      if (!dateInput) return;
+      const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.min = tomorrow.toISOString().split('T')[0];
+      const max = new Date(); max.setMonth(max.getMonth() + 3);
+      dateInput.max = max.toISOString().split('T')[0];
+      dateInput.value = tomorrow.toISOString().split('T')[0];
+      populateTimes();
+      dateInput.addEventListener('change', populateTimes);
+    }
+
+    function populateTimes() {
+      const sel = document.getElementById('appointment-time');
+      if (!sel) return;
+      const times = ['09:00','10:00','11:00','12:00','14:00','15:00','16:00','17:00'];
+      sel.innerHTML = '<option value="">— Seleccionar hora —</option>';
+      times.forEach(t => {
+        const [h, m] = t.split(':');
+        const hr = parseInt(h); const ampm = hr >= 12 ? 'PM' : 'AM';
+        const disp = `${hr % 12 || 12}:${m} ${ampm}`;
+        const opt = document.createElement('option'); opt.value = t; opt.textContent = disp;
+        sel.appendChild(opt);
+      });
+    }
+
+    function updateServicePreview() {
+      const sel = document.getElementById('service-type');
+      const preview = document.getElementById('service-preview');
+      if (!sel || !preview) return;
+      const val = sel.value;
+      if (!val) { preview.style.display = 'none'; return; }
+      const text = sel.options[sel.selectedIndex].text;
+      const parts = text.split('—');
+      const name = parts[0].trim();
+      const info = parts[1] ? parts[1].trim() : '';
+      const price = info.match(/\$[\d,]+/)?.[0] || '';
+      const time = info.match(/\d+[\d.]*\s*(?:hora|min|horas)/)?.[0] || '';
+      preview.innerHTML = `
+        <div class="service-preview-icon">🔧</div>
+        <div class="service-preview-info"><h4>${name}</h4><p>${time ? '⏱ ' + time : ''}</p></div>
+        <div class="service-preview-price">${price}</div>
+      `;
+      preview.style.display = 'flex';
+    }
+
+    function initAutocomplete() {
+      const inp = document.getElementById('vehicle-brand');
+      if (!inp) return;
+      const brands = ['Toyota','Honda','Ford','Chevrolet','Nissan','Hyundai','Kia','BMW','Mercedes-Benz','Audi','Volkswagen','Mazda'];
+      const sug = document.createElement('div');
+      sug.className = 'autocomplete-suggestions';
+      inp.parentElement.style.position = 'relative';
+      inp.parentElement.appendChild(sug);
+
+      inp.addEventListener('input', () => {
+        const v = inp.value.toLowerCase();
+        if (!v) { sug.style.display = 'none'; return; }
+        const matches = brands.filter(b => b.toLowerCase().includes(v)).slice(0, 5);
+        if (!matches.length) { sug.style.display = 'none'; return; }
+        sug.innerHTML = matches.map(b => `<div class="suggestion">${b}</div>`).join('');
+        sug.style.display = 'block';
+        sug.querySelectorAll('.suggestion').forEach(s => {
+          s.addEventListener('click', () => { inp.value = s.textContent; sug.style.display = 'none'; clearError(inp); });
+        });
+      });
+      document.addEventListener('click', e => { if (!inp.contains(e.target)) sug.style.display = 'none'; });
+    }
+
+    function loadUserData() {
+      const saved = sessionStorage.getItem('lobricars_user');
+      if (!saved) return;
+      const u = JSON.parse(saved);
+      const nameInp = document.getElementById('client-name');
+      const emailInp = document.getElementById('client-email');
+      if (nameInp && u.name) nameInp.value = u.name;
+      if (emailInp && u.email) emailInp.value = u.email;
+    }
+
+    function handleSubmit() {
+      if (!validateStep(currentStep)) { shakeStep(currentStep); return; }
+
+      const submitBtn = document.getElementById('form-submit');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '⏳ PROCESANDO...';
+
+      const sel = document.getElementById('service-type');
+      const formData = {
+        name: document.getElementById('client-name')?.value,
+        email: document.getElementById('client-email')?.value,
+        phone: document.getElementById('client-phone')?.value,
+        brand: document.getElementById('vehicle-brand')?.value,
+        model: document.getElementById('vehicle-model')?.value,
+        year: document.getElementById('vehicle-year')?.value,
+        service: sel?.options[sel.selectedIndex]?.text.split('—')[0].trim(),
+        date: document.getElementById('appointment-date')?.value,
+        time: document.getElementById('appointment-time')?.value,
+        notes: document.getElementById('additional-notes')?.value
+      };
+
+      setTimeout(() => {
+        try {
+          const citas = JSON.parse(localStorage.getItem('lobricars_citas') || '[]');
+          citas.push({ id:Date.now(), cliente:formData.name, email:formData.email, servicio:formData.service, fecha:formData.date, hora:formData.time, estado:'pendiente', notas:formData.notes||'' });
+          localStorage.setItem('lobricars_citas', JSON.stringify(citas));
+        } catch(e) {}
+
+        showSuccess(formData);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '📅 CONFIRMAR CITA';
+        resetForm();
+      }, 1800);
+    }
+
+    function showSuccess(fd) {
+      const overlay = document.createElement('div');
+      overlay.className = 'success-overlay';
+      const modal = document.createElement('div');
+      modal.className = 'success-modal';
+      const dateStr = fd.date ? new Date(fd.date + 'T12:00:00').toLocaleDateString('es') : '';
+      modal.innerHTML = `
+        <div class="success-icon">✓</div>
+        <h2>¡CITA AGENDADA!</h2>
+        <p>Gracias <strong>${fd.name}</strong>. Tu solicitud para <strong>${fd.service}</strong> ha sido recibida.</p>
+        <div class="success-details">
+          <div>📅 ${dateStr}</div>
+          <div>⏰ ${fd.time}</div>
+        </div>
+        <div class="success-actions">
+          <button class="btn-full btn-dark" id="btn-new" style="margin:0;">NUEVA CITA</button>
+          <button class="btn-full btn-red" id="btn-home" style="margin:0;">IR A INICIO</button>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      document.body.appendChild(modal);
+      setTimeout(() => { overlay.classList.add('show'); modal.classList.add('show'); }, 10);
+      document.getElementById('btn-new').addEventListener('click', () => { overlay.remove(); modal.remove(); });
+      document.getElementById('btn-home').addEventListener('click', () => window.location.href = 'index.html');
+      overlay.addEventListener('click', () => { overlay.remove(); modal.remove(); });
+    }
+
+    function resetForm() {
+      ['client-name','client-email','client-phone','vehicle-brand','vehicle-model','vehicle-year','additional-notes'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      document.getElementById('service-type').value = '';
+      document.getElementById('service-preview').style.display = 'none';
+      const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('appointment-date').value = tomorrow.toISOString().split('T')[0];
+      document.getElementById('appointment-time').value = '';
+      currentStep = 1; updateStepUI();
+    }
+  </script>
+</body>
+</html>
